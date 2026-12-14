@@ -138,7 +138,7 @@ Resolution order (highest priority first): flags → env vars → profile in
 # Discover the command tree
 order3000 --help
 order3000 orders --help
-order3000 orders get --help
+order3000 orders place --help
 
 # Read the strict JSON Schema for any command (input + output)
 order3000 orders place --schema | jq
@@ -165,29 +165,29 @@ Force JSON anywhere with `--json`.
 `get` takes either a UUID **or** an accessor slug — the server resolves both
 (e.g. `order3000 events get sunday-brunch` or `order3000 events get <uuid>`).
 
-| Group | Commands |
-|---|---|
-| `auth` | `login`, `logout`, `list`, `use`, `whoami` |
-| `orders` | `getLatest`, `get`, `place`, `confirm` |
-| `baskets` | `get`, `add`, `remove`, `getTotals`, `abandon`, `setDeclaredReturns` |
-| `events` | `list`, `get`, `place` |
-| `menus` | `get`, `getBundles`, `getSubscriptions` |
-| `areas` | `list`, `get`, `getAvailability`, `submitBookingRequest` |
-| `reservations` | `make`, `get` |
-| `paymentIntents` | `create`, `createDelta`, `reduceDelta` |
-| `subscriptions` | `get`, `subscribe`, `cancel`, `getCredits` |
-| `teamOrders` | `create`, `get`, `join`, `submit`, `cancel`, `extendDeadline`, `setFulfillmentAt`, `setDiningLocation`, `setDiningTime`, `setOrderLeadSettled`, `autoExtendFulfillmentIfExpired`, `switchFulfillment`, `updateDeliveryAddress` |
-| `system` | `ping` |
+| Group            | Commands                                                                                                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `auth`           | `login`, `logout`, `list`, `use`, `whoami`                                                                                                                                                                                     |
+| `orders`         | `getLatest`, `get`, `place`, `confirm`                                                                                                                                                                                         |
+| `baskets`        | `get`, `add`, `remove`, `getTotals`, `abandon`, `setDeclaredReturns`                                                                                                                                                           |
+| `events`         | `list`, `get`, `place`                                                                                                                                                                                                         |
+| `menus`          | `get`, `getBundles`, `getSubscriptions`                                                                                                                                                                                        |
+| `areas`          | `list`, `get`, `getAvailability`, `submitBookingRequest`                                                                                                                                                                       |
+| `reservations`   | `make`, `get`                                                                                                                                                                                                                  |
+| `paymentIntents` | `create`, `createDelta`, `reduceDelta`                                                                                                                                                                                         |
+| `subscriptions`  | `get`, `subscribe`, `cancel`, `getCredits`                                                                                                                                                                                     |
+| `teamOrders`     | `create`, `get`, `join`, `submit`, `cancel`, `extendDeadline`, `setFulfillmentAt`, `setDiningLocation`, `setDiningTime`, `setOrderLeadSettled`, `autoExtendFulfillmentIfExpired`, `switchFulfillment`, `updateDeliveryAddress` |
+| `system`         | `ping`                                                                                                                                                                                                                         |
 
 Every command honours these universal flags:
 
-| Flag | Purpose |
-|---|---|
-| `--profile <name>` | Pick a non-default profile from `profiles.json` |
-| `--client-id` / `--client-secret` / `--base-url` / `--venue-id` | Override credentials per-call |
-| `--json`, `--format pretty\|json\|jsonl` | Output format (TTY-aware default) |
-| `--schema` | Print the command's input + output JSON Schema and exit |
-| `--yes` / `-y` | Confirm a mutating command in non-TTY mode |
+| Flag                                                            | Purpose                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------- |
+| `--profile <name>`                                              | Pick a non-default profile from `profiles.json`         |
+| `--client-id` / `--client-secret` / `--base-url` / `--venue-id` | Override credentials per-call                           |
+| `--json`, `--format pretty\|json\|jsonl`                        | Output format (TTY-aware default)                       |
+| `--schema`                                                      | Print the command's input + output JSON Schema and exit |
+| `--yes` / `-y`                                                  | Confirm a mutating command in non-TTY mode              |
 
 Exit codes: `0` ok · `1` user error · `2` auth · `3` network · `4` server · `99` unexpected.
 
